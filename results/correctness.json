@@ -3,13 +3,13 @@
     "backend": "cuda",
     "hardware": {
       "has_nvcc": true,
-      "nvcc_version": "13.0.88",
+      "nvcc_version": "12.8.93",
       "has_gpu": true,
-      "gpu_name": "Tesla T4",
-      "compute_capability": "7.5",
-      "sm_arch": "sm_75",
-      "cpu_name": "Intel(R) Xeon(R) CPU @ 2.00GHz",
-      "num_cores": 2,
+      "gpu_name": "NVIDIA RTX PRO 4000 Blackwell",
+      "compute_capability": "12.0",
+      "sm_arch": "sm_120",
+      "cpu_name": "AMD EPYC 7443 24-Core Processor",
+      "num_cores": 48,
       "backend": "cuda"
     },
     "total_triples": 96,
@@ -34,7 +34,7 @@
       "tolerance": 1.6361659029601684e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -56,7 +56,7 @@
       "tolerance": 1.6361659029601684e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -78,7 +78,7 @@
       "tolerance": 1.6361659029601684e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -100,7 +100,7 @@
       "tolerance": 1.7292607016258645e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -122,7 +122,7 @@
       "tolerance": 1.7292607016258645e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -144,7 +144,7 @@
       "tolerance": 1.7292607016258645e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -166,7 +166,7 @@
       "tolerance": 3.2286006665937493e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -188,7 +188,7 @@
       "tolerance": 3.2286006665937493e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -210,7 +210,7 @@
       "tolerance": 3.2286006665937493e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -232,7 +232,7 @@
       "tolerance": 1.4511505009115355e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -254,7 +254,7 @@
       "tolerance": 1.4511505009115355e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -276,7 +276,7 @@
       "tolerance": 1.4511505009115355e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -298,7 +298,7 @@
       "tolerance": 1.080013004427782e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -320,7 +320,7 @@
       "tolerance": 1.080013004427782e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -342,7 +342,7 @@
       "tolerance": 1.080013004427782e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -364,7 +364,7 @@
       "tolerance": 1.6361659029601684e-12,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -386,7 +386,7 @@
       "tolerance": 1.6030646424814356e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -408,7 +408,7 @@
       "tolerance": 1.6030646424814356e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -430,7 +430,7 @@
       "tolerance": 1.6030646424814356e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -452,7 +452,7 @@
       "tolerance": 1.6829920384622967e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -474,7 +474,7 @@
       "tolerance": 1.6829920384622967e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -496,7 +496,7 @@
       "tolerance": 1.6829920384622967e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -518,7 +518,7 @@
       "tolerance": 2.1761352378939982e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -540,7 +540,7 @@
       "tolerance": 2.1761352378939982e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -562,7 +562,7 @@
       "tolerance": 2.1761352378939982e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -584,7 +584,7 @@
       "tolerance": 1.4731620874360451e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -606,7 +606,7 @@
       "tolerance": 1.4731620874360451e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -628,7 +628,7 @@
       "tolerance": 1.4731620874360451e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -650,7 +650,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -672,7 +672,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -694,7 +694,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -716,7 +716,7 @@
       "tolerance": 1.6030646424814356e-12,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -738,7 +738,7 @@
       "tolerance": 4.1308464547768527e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -760,7 +760,7 @@
       "tolerance": 4.1308464547768527e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -782,7 +782,7 @@
       "tolerance": 4.1308464547768527e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -804,7 +804,7 @@
       "tolerance": 4.648756467876206e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -826,7 +826,7 @@
       "tolerance": 4.648756467876206e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -848,7 +848,7 @@
       "tolerance": 4.648756467876206e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -870,7 +870,7 @@
       "tolerance": 1.4662905565472805e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -892,7 +892,7 @@
       "tolerance": 1.4662905565472805e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -914,7 +914,7 @@
       "tolerance": 1.4662905565472805e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -936,7 +936,7 @@
       "tolerance": 2.8447709589126293e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -958,7 +958,7 @@
       "tolerance": 2.8447709589126293e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -980,7 +980,7 @@
       "tolerance": 2.8447709589126293e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1002,7 +1002,7 @@
       "tolerance": 2.580013523636698e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1024,7 +1024,7 @@
       "tolerance": 2.580013523636698e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1046,7 +1046,7 @@
       "tolerance": 2.580013523636698e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1068,7 +1068,7 @@
       "tolerance": 4.1308464547768527e-10,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1090,7 +1090,7 @@
       "tolerance": 1.2936650592185182e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1112,7 +1112,7 @@
       "tolerance": 1.2936650592185182e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1134,7 +1134,7 @@
       "tolerance": 1.2936650592185182e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1156,7 +1156,7 @@
       "tolerance": 1.303332104519514e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1178,7 +1178,7 @@
       "tolerance": 1.303332104519514e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1200,7 +1200,7 @@
       "tolerance": 1.303332104519514e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1222,7 +1222,7 @@
       "tolerance": 1.9414832502032386e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1244,7 +1244,7 @@
       "tolerance": 1.9414832502032386e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1266,7 +1266,7 @@
       "tolerance": 1.9414832502032386e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1288,7 +1288,7 @@
       "tolerance": 1.199934455830616e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1310,7 +1310,7 @@
       "tolerance": 1.199934455830616e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1332,7 +1332,7 @@
       "tolerance": 1.199934455830616e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1354,7 +1354,7 @@
       "tolerance": 1.0342912876119066e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1376,7 +1376,7 @@
       "tolerance": 1.0342912876119066e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1398,7 +1398,7 @@
       "tolerance": 1.0342912876119066e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1420,7 +1420,7 @@
       "tolerance": 1.2936650592185182e-12,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1442,7 +1442,7 @@
       "tolerance": 4.789731949856203e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1464,7 +1464,7 @@
       "tolerance": 4.789731949856203e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1486,7 +1486,7 @@
       "tolerance": 4.789731949856203e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1508,7 +1508,7 @@
       "tolerance": 6.746222762550412e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1530,7 +1530,7 @@
       "tolerance": 6.746222762550412e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1552,7 +1552,7 @@
       "tolerance": 6.746222762550412e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1574,7 +1574,7 @@
       "tolerance": 1.230562290912387e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1596,7 +1596,7 @@
       "tolerance": 1.230562290912387e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1618,7 +1618,7 @@
       "tolerance": 1.230562290912387e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1640,7 +1640,7 @@
       "tolerance": 3.298341893646102e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1662,7 +1662,7 @@
       "tolerance": 3.298341893646102e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1684,7 +1684,7 @@
       "tolerance": 3.298341893646102e-10,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1706,7 +1706,7 @@
       "tolerance": 2.202444313495282e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1728,7 +1728,7 @@
       "tolerance": 2.202444313495282e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1750,7 +1750,7 @@
       "tolerance": 2.202444313495282e-11,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1772,7 +1772,7 @@
       "tolerance": 4.789731949856203e-10,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1794,7 +1794,7 @@
       "tolerance": 1.6743311718171623e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517.so build/generated/spmv_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmv_244f7c2517_27ee78b3.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_244f7c2517_27ee78b3.so build/generated/spmv_244f7c2517_27ee78b3.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1816,7 +1816,7 @@
       "tolerance": 1.6743311718171623e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3.so build/generated/spmv_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmv_8859b8c3a3_634db6e8.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_8859b8c3a3_634db6e8.so build/generated/spmv_8859b8c3a3_634db6e8.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1838,7 +1838,7 @@
       "tolerance": 1.6743311718171623e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmv_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e.so build/generated/spmv_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmv_e0418d621e_59bb76a1.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_e0418d621e_59bb76a1.so build/generated/spmv_e0418d621e_59bb76a1.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1860,7 +1860,7 @@
       "tolerance": 1.6692212528711432e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517.so build/generated/spmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/spmm_244f7c2517_961129ae.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_244f7c2517_961129ae.so build/generated/spmm_244f7c2517_961129ae.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1882,7 +1882,7 @@
       "tolerance": 1.6692212528711432e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3.so build/generated/spmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/spmm_8859b8c3a3_778efcdc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_8859b8c3a3_778efcdc.so build/generated/spmm_8859b8c3a3_778efcdc.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1904,7 +1904,7 @@
       "tolerance": 1.6692212528711432e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/spmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e.so build/generated/spmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/spmm_e0418d621e_8b013918.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmm_e0418d621e_8b013918.so build/generated/spmm_e0418d621e_8b013918.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1926,7 +1926,7 @@
       "tolerance": 2.2598739408619766e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517.so build/generated/sddmm_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/sddmm_244f7c2517_3df54901.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_244f7c2517_3df54901.so build/generated/sddmm_244f7c2517_3df54901.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -1948,7 +1948,7 @@
       "tolerance": 2.2598739408619766e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3.so build/generated/sddmm_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/sddmm_8859b8c3a3_f657ef1c.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_8859b8c3a3_f657ef1c.so build/generated/sddmm_8859b8c3a3_f657ef1c.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -1970,7 +1970,7 @@
       "tolerance": 2.2598739408619766e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/sddmm_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e.so build/generated/sddmm_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/sddmm_e0418d621e_2cc2c6fc.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/sddmm_e0418d621e_2cc2c6fc.so build/generated/sddmm_e0418d621e_2cc2c6fc.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -1992,7 +1992,7 @@
       "tolerance": 1.541076020209488e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517.so build/generated/fused_spmv_axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.so build/generated/fused_spmv_axpy_244f7c2517_ddf4f09a.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -2014,7 +2014,7 @@
       "tolerance": 1.541076020209488e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3.so build/generated/fused_spmv_axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.so build/generated/fused_spmv_axpy_8859b8c3a3_b9cf7e02.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -2036,7 +2036,7 @@
       "tolerance": 1.541076020209488e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e.so build/generated/fused_spmv_axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.so build/generated/fused_spmv_axpy_e0418d621e_c8c4c21a.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -2058,7 +2058,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_244f7c2517.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517.so build/generated/axpy_244f7c2517.cu",
+      "message": "nvcc compiled build/generated/axpy_244f7c2517_10c66e22.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_244f7c2517_10c66e22.so build/generated/axpy_244f7c2517_10c66e22.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,
@@ -2080,7 +2080,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_8859b8c3a3.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3.so build/generated/axpy_8859b8c3a3.cu",
+      "message": "nvcc compiled build/generated/axpy_8859b8c3a3_daad0496.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_8859b8c3a3_daad0496.so build/generated/axpy_8859b8c3a3_daad0496.cu",
       "config": {
         "tile_size": 64,
         "threads_per_row": 1,
@@ -2102,7 +2102,7 @@
       "tolerance": 1.199398072252197e-12,
       "ok": true,
       "inject_bug": false,
-      "message": "nvcc compiled build/generated/axpy_e0418d621e.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e.so build/generated/axpy_e0418d621e.cu",
+      "message": "nvcc compiled build/generated/axpy_e0418d621e_fc506ccf.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/axpy_e0418d621e_fc506ccf.so build/generated/axpy_e0418d621e_fc506ccf.cu",
       "config": {
         "tile_size": 128,
         "threads_per_row": 8,
@@ -2124,7 +2124,7 @@
       "tolerance": 1.6743311718171623e-12,
       "ok": false,
       "inject_bug": true,
-      "message": "nvcc compiled build/generated/spmv_3e51de6138.so with: -O3 -arch=sm_75 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138.so build/generated/spmv_3e51de6138.cu",
+      "message": "nvcc compiled build/generated/spmv_3e51de6138_41fb3a2b.so with: -O3 -arch=sm_120 -std=c++17 -shared -Xcompiler -fPIC -o build/generated/spmv_3e51de6138_41fb3a2b.so build/generated/spmv_3e51de6138_41fb3a2b.cu",
       "config": {
         "tile_size": 32,
         "threads_per_row": 1,

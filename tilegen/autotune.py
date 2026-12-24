@@ -156,13 +156,20 @@ def _make_caller(lib_path: str, kernel_name: str, A: sp.csr_matrix, data,
 
         def launch():
             fn(*args)
+
+        def launch_and_wait():
+            launch()
             buffers.synchronize()
 
         def caller():
-            launch()
+            launch_and_wait()
             buffers.copy_back(out_index)
 
-        caller.launch = launch  # benchmark path: no device->host copy
+        # Neither copies the output. CUDA events time the launch alone; a host clock
+        # has to include the wait.
+        caller.launch = launch
+        caller.launch_and_wait = launch_and_wait
+        caller.free = buffers.free
         keep.append(buffers)
         return caller, out, keep
 
@@ -175,7 +182,8 @@ def _make_caller(lib_path: str, kernel_name: str, A: sp.csr_matrix, data,
     def caller():
         fn(*args)
 
-    caller.launch = caller
+    caller.launch = caller.launch_and_wait = caller
+    caller.free = lambda: None
     return caller, out, keep
 
 
@@ -277,9 +285,10 @@ def tune(
         row_nnz = int(np.diff(A.indptr).max()) if A.shape[0] else 1
         tol = float(8.0 * eps * max(1, row_nnz) * scale + 1e-12)
 
-        # Transfer-free timing: caller.launch omits the device->host output copy.
+        # Transfer-free timing: the output is not copied back.
         ms_mean, ms_min, ms_median = _time_caller(
-            getattr(caller, "launch", caller), warmup, iters)
+            caller.launch_and_wait, warmup, iters)
+        caller.free()  # device memory is not garbage collected
         rec.update({
             "ms_mean": ms_mean,
             "ms_min": ms_min,

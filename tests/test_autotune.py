@@ -78,3 +78,22 @@ def test_write_outputs_schema(tmp_path):
     with open(str(full / "autotune.json")) as fh:
         raw = json.load(fh)
     assert raw["results"][0]["records"]
+
+
+def test_tune_frees_every_candidate(tmp_path, monkeypatch):
+    """Device buffers are not garbage collected, so each candidate must release its own."""
+    from tilegen import autotune
+
+    freed = []
+    make = autotune._make_caller
+
+    def counting(*args, **kwargs):
+        caller, out, keep = make(*args, **kwargs)
+        caller.free = lambda: freed.append(1)
+        return caller, out, keep
+
+    monkeypatch.setattr(autotune, "_make_caller", counting)
+    res = tune("spmv", _small_matrix(), budget=3, workdir=str(tmp_path / "gen"),
+               warmup=1, iters=2)
+    timed = [r for r in res["records"] if r.get("ms_min")]
+    assert timed and len(freed) == len(timed)

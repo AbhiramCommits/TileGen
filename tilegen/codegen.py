@@ -795,7 +795,6 @@ def _launch_wrapper(kernel: Kernel, config: Config, low: Lowering, sig: str,
     if plan.kind == "sparse_out":
         extra = ", (size_t)threads * sizeof(%s)" % ctype(config.dtype)
     lines.append("  %s<<<blocks, threads%s>>>(%s);" % (kname, extra, ", ".join(call_args)))
-    lines.append("  cudaDeviceSynchronize();")
     return "\n".join(lines)
 
 
