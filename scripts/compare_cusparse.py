@@ -3,8 +3,8 @@
 
 The autotuner selects a schedule per class.  The winner and the fixed naive
 default are then re-timed with CUDA events (warmup + median of >=50 runs), with
-host/device transfers excluded.  cuSPARSE SpMV is timed the same way through
-CuPy's CSR SpMV (which dispatches to cuSPARSE).
+host/device transfers excluded.  cuSPARSE is called directly (cusparse_spmv.cu) with
+setup and analysis done beforehand, and timed the same way.
 
 Writes:
     build/autotune_cuda_spmv.json   full autotune records
@@ -65,6 +65,43 @@ def _benchmark_cuda(fn, warmup: int, iters: int) -> dict:
     }
 
 
+def _host_clock_ms(fn, iters: int) -> float:
+    """Cross-check of the event timer: many launches, then a single wait."""
+    import time
+
+    import torch
+
+    torch.cuda.synchronize()
+    start = time.perf_counter()
+    for _ in range(iters):
+        fn()
+    torch.cuda.synchronize()
+    return (time.perf_counter() - start) * 1e3 / iters
+
+
+def _interleaved(calls: dict, warmup: int, iters: int, rounds: int) -> dict:
+    """Time every call once per round, so clock drift hits all of them alike."""
+    medians = {name: [] for name in calls}
+    host = {name: [] for name in calls}
+    for i in range(rounds):
+        names = list(calls)
+        for name in names[i % len(names):] + names[:i % len(names)]:
+            medians[name].append(_benchmark_cuda(calls[name], warmup, iters)["ms_median"])
+            host[name].append(_host_clock_ms(calls[name], iters))
+    return {
+        name: {
+            "ms_median": statistics.median(values),
+            "ms_min": min(values),
+            "ms_max": max(values),
+            "ms_rounds": values,
+            "host_clock_ms": statistics.median(host[name]),
+            "rounds": rounds,
+            "runs": iters,
+        }
+        for name, values in medians.items()
+    }
+
+
 def _tilegen_bench(A, data, cfg: Config, workdir: str):
     kernel = standard_kernels()[KERNEL]
     gen = generate(kernel, cfg, "cuda", outdir=workdir, write=True)
@@ -74,26 +111,60 @@ def _tilegen_bench(A, data, cfg: Config, workdir: str):
     caller, out, keep = _make_caller(lib_path, KERNEL, A, data, 8,
                                      backend="cuda")
     caller()  # correctness / warmup once, including the output copy
-    return caller.launch, out, keep, gen
+    return caller, out, keep, gen
 
 
-def _cusparse_bench(A, x):
-    """Return (callable, output_holder) backed by CuPy's cuSPARSE CSR SpMV."""
-    import cupy as cp
-    import cupyx.scipy.sparse as cpsparse
+class CuSparse:
+    """cuSPARSE's CSR SpMV called directly, with setup and analysis done once.
 
-    crow = cp.asarray(A.indptr, dtype=cp.int64)
-    col = cp.asarray(A.indices, dtype=cp.int64)
-    vals = cp.asarray(A.data, dtype=cp.float64)
-    mat = cpsparse.csr_matrix((vals, col, crow), shape=A.shape)
-    vec = cp.asarray(x, dtype=cp.float64)
-    holder = {}
+    CuPy's ``matrix @ vector`` prepares descriptors and a buffer on every call, which
+    these short kernels would be charged for.
+    """
 
-    def call():
-        holder["y"] = mat @ vec  # cupyx dispatches CSR SpMV to cuSPARSE
+    _lib = None
 
-    call()  # warmup / validation call
-    return call, holder
+    def __init__(self, A, x, merge: bool, workdir: str):
+        import ctypes
+        import subprocess
+
+        import numpy as np
+
+        cls = type(self)
+        if cls._lib is None:
+            os.makedirs(workdir, exist_ok=True)
+            lib = os.path.join(workdir, "cusparse_spmv.so")
+            source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cusparse_spmv.cu")
+            subprocess.run(["nvcc", "-O3", "-shared", "-Xcompiler", "-fPIC", source, "-lcusparse", "-o", lib],
+                           check=True)
+            cls._lib = ctypes.CDLL(os.path.abspath(lib))
+            cls._lib.cusparse_open.restype = ctypes.c_void_p
+        arrays = [np.ascontiguousarray(A.indptr, dtype=np.int64),
+                  np.ascontiguousarray(A.indices, dtype=np.int64),
+                  np.ascontiguousarray(A.data, dtype=np.float64),
+                  np.ascontiguousarray(x, dtype=np.float64)]
+        self.rows = A.shape[0]
+        self.handle = ctypes.c_void_p(cls._lib.cusparse_open(
+            ctypes.c_int64(A.shape[0]), ctypes.c_int64(A.shape[1]), ctypes.c_int64(A.nnz),
+            *[a.ctypes.data_as(ctypes.c_void_p) for a in arrays], ctypes.c_int(int(merge))))
+        if not self.handle:
+            raise RuntimeError("cuSPARSE setup failed")
+        self()
+
+    def __call__(self):
+        if self._lib.cusparse_run(self.handle) != 0:
+            raise RuntimeError("cusparseSpMV failed")
+
+    def result(self):
+        import ctypes
+
+        import numpy as np
+
+        y = np.empty(self.rows)
+        self._lib.cusparse_result(self.handle, y.ctypes.data_as(ctypes.c_void_p))
+        return y
+
+    def close(self):
+        self._lib.cusparse_close(self.handle)
 
 
 def main(argv=None) -> int:
@@ -102,12 +173,18 @@ def main(argv=None) -> int:
                     help="autotuner variants per matrix class")
     ap.add_argument("--iters", type=int, default=100,
                     help="timed CUDA-event repetitions (>=50 required)")
-    ap.add_argument("--warmup", type=int, default=10)
+    ap.add_argument("--warmup", type=int, default=50)
+    ap.add_argument("--rounds", type=int, default=7,
+                    help="interleaved repeats of every timing")
     ap.add_argument("--mode", default="random", choices=["random", "coordinate"])
     ap.add_argument("--classes", default=",".join(corpus_classes()))
     ap.add_argument("--out", default=RESULTS_DIR)
     ap.add_argument("--full-out", default=FULL_DIR)
+    ap.add_argument("--scale", type=int, default=1,
+                    help="use matrices with this many times the rows")
     args = ap.parse_args(argv)
+    matrix_dir = MATRIX_DIR if args.scale == 1 else "build/matrices_x%d" % args.scale
+    suffix = "" if args.scale == 1 else "_x%d" % args.scale
 
     if args.iters < 50:
         raise SystemExit("--iters must be >= 50")
@@ -120,10 +197,10 @@ def main(argv=None) -> int:
 
     classes = [c for c in args.classes.split(",") if c]
     missing = [c for c in classes
-               if not os.path.exists(os.path.join(MATRIX_DIR, "%s.npz" % c))]
+               if not os.path.exists(os.path.join(matrix_dir, "%s.npz" % c))]
     if missing:
         print("[warn] missing matrices %s; generating locally" % missing)
-        build_corpus(MATRIX_DIR)
+        build_corpus(matrix_dir, args.scale)
 
     os.makedirs(args.out, exist_ok=True)
     os.makedirs(args.full_out, exist_ok=True)
@@ -133,7 +210,7 @@ def main(argv=None) -> int:
     comparison = []
 
     for class_name in classes:
-        path = os.path.join(MATRIX_DIR, "%s.npz" % class_name)
+        path = os.path.join(matrix_dir, "%s.npz" % class_name)
         A, loaded_class = _load_matrix(path)
         print("\n[%s] rows=%d nnz=%d  autotuning %s ..."
               % (class_name, A.shape[0], A.nnz, KERNEL))
@@ -155,18 +232,28 @@ def main(argv=None) -> int:
             A, data, tuned_cfg, workdir)
         default_call, default_out, default_keep, default_gen = _tilegen_bench(
             A, data, default_cfg, workdir)
-        cus_call, cus_holder = _cusparse_bench(A, data[0])
+        cus = {name: CuSparse(A, data[0], name == "cusparse_merge", workdir)
+               for name in ("cusparse_default", "cusparse_merge")}
+        cus_calls = dict(cus)
 
-        tuned_bench = _benchmark_cuda(tuned_call, args.warmup, args.iters)
-        default_bench = _benchmark_cuda(default_call, args.warmup, args.iters)
-        cus_bench = _benchmark_cuda(cus_call, args.warmup, args.iters)
+        benches = _interleaved({"tuned": tuned_call.launch, "default": default_call.launch,
+                                **cus_calls},
+                               args.warmup, args.iters, args.rounds)
+        tuned_bench, default_bench = benches["tuned"], benches["default"]
+        cus_benches = {name: benches[name] for name in cus_calls}
+        # Compare with whichever of cuSPARSE's two CSR algorithms is faster here.
+        cus_best = min(cus_benches, key=lambda name: cus_benches[name]["ms_median"])
+        cus_bench = cus_benches[cus_best]
 
         # Correctness checks on the warmup results.
         import numpy as np
         tuned_err = float(np.max(np.abs(tuned_out - ref)))
         default_err = float(np.max(np.abs(default_out - ref)))
-        cus_out = cus_holder["y"].get().ravel()
-        cus_err = float(np.max(np.abs(cus_out - ref)))
+        cus_err = max(float(np.max(np.abs(call.result() - ref))) for call in cus.values())
+        for call in cus.values():
+            call.close()
+        tuned_call.free()
+        default_call.free()
 
         row = {
             "matrix_class": class_name,
@@ -177,6 +264,8 @@ def main(argv=None) -> int:
             "tuned": tuned_bench,
             "default": default_bench,
             "cusparse": cus_bench,
+            "cusparse_algorithm": cus_best,
+            "cusparse_all": cus_benches,
             "speedup_tuned_vs_default": (default_bench["ms_median"]
                                          / tuned_bench["ms_median"]),
             "speedup_tuned_vs_cusparse": (cus_bench["ms_median"]
@@ -201,6 +290,10 @@ def main(argv=None) -> int:
                  row["speedup_tuned_vs_default"]))
         print("  default %s  %.6f ms"
               % (default_gen.filename, default_bench["ms_median"]))
+        for name, bench in benches.items():
+            print("  %-17s %.4f ms (%.4f-%.4f), host clock %.4f"
+                  % (name, bench["ms_median"], bench["ms_min"], bench["ms_max"],
+                     bench["host_clock_ms"]))
         print("  cusparse %.6f ms  -> TileGen/cuSPARSE %.2fx"
               % (cus_bench["ms_median"], row["speedup_tuned_vs_cusparse"]))
 
@@ -212,7 +305,7 @@ def main(argv=None) -> int:
         "pruned": prune_log(),
         "results": all_results,
     }
-    with open(os.path.join(args.full_out, "autotune_cuda_spmv.json"), "w") as fh:
+    with open(os.path.join(args.full_out, "autotune_cuda_spmv%s.json" % suffix), "w") as fh:
         json.dump(full_payload, fh, indent=2)
 
     payload = {
@@ -221,17 +314,19 @@ def main(argv=None) -> int:
         "baseline": BASELINE.to_dict(),
         "warmup": args.warmup,
         "iterations": args.iters,
+        "rounds": args.rounds,
+        "matrix_scale": args.scale,
         "timer": "torch.cuda.Event (CUDA events; transfers excluded)",
         "autotune_budget": args.budget,
         "autotune_mode": args.mode,
         "classes": comparison,
     }
-    out_path = os.path.join(args.out, "cusparse_comparison.json")
+    out_path = os.path.join(args.out, "cusparse_comparison%s.json" % suffix)
     with open(out_path, "w") as fh:
         json.dump(payload, fh, indent=2)
 
     print("\nwrote %s and %s"
-          % (out_path, os.path.join(args.full_out, "autotune_cuda_spmv.json")))
+          % (out_path, os.path.join(args.full_out, "autotune_cuda_spmv%s.json" % suffix)))
     return 0
 
 

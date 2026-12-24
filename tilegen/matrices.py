@@ -161,20 +161,21 @@ def _blocked(n: int, bs: int, blocks_per_row: int, name: str) -> sp.csr_matrix:
     return m
 
 
-def make_matrix(class_name: str) -> sp.csr_matrix:
-    """Build a single named matrix class deterministically."""
+def make_matrix(class_name: str, scale: int = 1) -> sp.csr_matrix:
+    """Build a single named matrix class deterministically, with ``scale`` times the rows."""
+    n = 100000 * scale
     if class_name == "banded":
-        return _banded(200000, 7, "banded")
+        return _banded(2 * n, 7, "banded")
     if class_name == "uniform_random":
-        return _uniform_random(100000, 100000, 16, "uniform_random")
+        return _uniform_random(n, n, 16, "uniform_random")
     if class_name == "power_law":
-        return _power_law(100000, 100000, 2.0, 2000, "power_law")
+        return _power_law(n, n, 2.0, 2000, "power_law")
     if class_name == "diagonal_heavy":
-        return _banded(200000, 3, "diagonal_heavy")
+        return _banded(2 * n, 3, "diagonal_heavy")
     if class_name == "dense_rows":
-        return _dense_rows(20000, 20000, 0.01, 2000, 4, "dense_rows")
+        return _dense_rows(n // 5, n // 5, 0.01, 2000, 4, "dense_rows")
     if class_name == "blocked":
-        return _blocked(100000, 8, 2, "blocked")
+        return _blocked(n, 8, 2, "blocked")
     raise ValueError("unknown matrix class: %s" % class_name)
 
 
@@ -252,7 +253,7 @@ def export_matrix_bin(path: str, m: sp.csr_matrix) -> None:
         fh.write(m.data.astype("<f8").tobytes(order="C"))
 
 
-def build_corpus(outdir: str) -> Dict[str, object]:
+def build_corpus(outdir: str, scale: int = 1) -> Dict[str, object]:
     """Generate the full corpus and write matrices + manifest.
 
     Returns the manifest dict.  Missing output directory is created; existing
@@ -261,7 +262,7 @@ def build_corpus(outdir: str) -> Dict[str, object]:
     os.makedirs(outdir, exist_ok=True)
     manifest: Dict[str, object] = {"seed": SEED, "matrices": []}
     for class_name in corpus_classes():
-        m = make_matrix(class_name)
+        m = make_matrix(class_name, scale)
         stats = matrix_stats(class_name, m)
         fname = "%s.npz" % class_name
         save_csr_npz(os.path.join(outdir, fname), class_name, m)
@@ -285,8 +286,10 @@ def main(argv: List[str] = None) -> int:
     )
     parser.add_argument("--out", default="data/matrices",
                         help="output directory (default: data/matrices)")
+    parser.add_argument("--scale", type=int, default=1,
+                        help="multiply the number of rows (default: 1)")
     args = parser.parse_args(argv)
-    build_corpus(args.out)
+    build_corpus(args.out, args.scale)
     return 0
 
 
